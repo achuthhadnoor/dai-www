@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Sarah Chen",
+    "tag": "Product Designer",
+    "message": "Dai is the only calendar I actually enjoy looking at. The macOS native feel is unmatched, and the attention to detail in the UI is just incredible.",
+    "source": "https://twitter.com",
+    "photo": "/dia.png"
+  },
+  {
+    "name": "Mark Thompson",
+    "tag": "Software Engineer",
+    "message": "Intelligent scrolling alone saved me hours. It always knows exactly where I need to be in my schedule without me lifting a finger.",
+    "source": "https://producthunt.com",
+    "photo": "/dia.png"
+  },
+  {
+    "name": "Anna Sokolova",
+    "tag": "CEO @ Flow",
+    "message": "The most beautiful calendar app I've ever used. It feels like a part of macOS, not just another app running on it. Highly recommended!",
+    "source": "https://linkedin.com",
+    "photo": "/dia.png"
+  },
+  {
+    "name": "David Miller",
+    "tag": "Freelancer",
+    "message": "The bento design is a visual treat. I love how it organizes my day and helps me focus on what matters most. A game changer.",
+    "source": "https://twitter.com",
+    "photo": "/dia.png"
+  }
+]

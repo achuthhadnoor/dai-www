@@ -1,0 +1,140 @@
+"use client";
+
+import { useState } from "react";
+import { Check, Plus, Minus } from "lucide-react";
+
+export default function Pricing() {
+    const [deviceCount, setDeviceCount] = useState(2);
+    const pricePerDevice = 8;
+    const totalPrice = deviceCount * pricePerDevice;
+
+    const features = [
+        "Native macOS app",
+        "Sync across devices",
+        "Lifetime updates",
+        "Priority support",
+        "Early access to AI features",
+    ];
+
+    return (
+        <section className="py-24 px-6 max-w-6xl mx-auto text-center" id="pricing">
+            <div className="mb-16">
+                <h2 className="text-accent font-bold uppercase tracking-widest text-sm mb-4">Pricing</h2>
+                <h3 className="text-4xl md:text-6xl font-bold text-white tracking-tight">
+                    Simple, one-time payment.
+                </h3>
+                <p className="text-white/40 mt-6 text-lg max-w-2xl mx-auto">
+                    No subscriptions. No hidden fees. Just a beautiful calendar for life.
+                </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                {/* Card 1: Single Device */}
+                <div className="relative group">
+                    <div className="absolute inset-0 bg-accent/20 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-10" />
+
+                    <div className="bg-white/5 border border-white/10 rounded-[3rem] p-10 backdrop-blur-xl shadow-2xl relative overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:bg-white/10 h-full flex flex-col">
+                        <div className="mb-8">
+                            <h4 className="text-2xl font-bold text-white mb-2">Lifetime License</h4>
+                            <p className="text-white/40 font-medium">Single Device</p>
+                        </div>
+
+                        <div className="flex items-center justify-center gap-4 mb-10">
+                            <span className="text-3xl text-white/20 line-through font-bold">$19</span>
+                            <span className="text-6xl text-white font-bold tracking-tighter">$9</span>
+                            <span className="text-accent font-bold self-end mb-2">USD</span>
+                        </div>
+
+                        <div className="space-y-4 mb-12 text-left flex-grow">
+                            {features.map((feature, index) => (
+                                <div key={index} className="flex items-center gap-3">
+                                    <div className="w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                                        <Check size={14} className="text-accent" />
+                                    </div>
+                                    <span className="text-white/60 font-medium">{feature}</span>
+                                </div>
+                            ))}
+                        </div>
+
+                        <button className="w-full bg-white text-black font-bold py-5 rounded-2xl hover:bg-accent transition-all duration-300 transform active:scale-95 text-lg">
+                            Get Dai for Mac
+                        </button>
+                    </div>
+                </div>
+
+                {/* Card 2: Multi-Device */}
+                <div className="relative group">
+                    <div className="absolute inset-0 bg-accent/20 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-10" />
+
+                    <div className="bg-white/5 border border-white/10 rounded-[3rem] p-10 backdrop-blur-xl shadow-2xl relative overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:bg-white/10 h-full flex flex-col border-accent/20">
+                        <div className="mb-8">
+                            <h4 className="text-2xl font-bold text-white mb-2">Family & Team</h4>
+                            <p className="text-white/40 font-medium">Multiple Devices</p>
+                        </div>
+
+                        {/* Quantity Selector */}
+                        <div className="bg-white/5 rounded-2xl p-4 mb-8 flex items-center justify-between border border-white/10">
+                            <button
+                                onClick={() => setDeviceCount(Math.max(2, deviceCount - 1))}
+                                className="w-12 h-12 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors"
+                                aria-label="Decrease device count"
+                            >
+                                <Minus size={20} />
+                            </button>
+
+                            <div className="text-center">
+                                <span className="text-3xl font-bold text-white block">{deviceCount}</span>
+                                <span className="text-white/40 text-xs uppercase font-bold tracking-widest">Devices</span>
+                            </div>
+
+                            <button
+                                onClick={() => setDeviceCount(deviceCount + 1)}
+                                className="w-12 h-12 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors"
+                                aria-label="Increase device count"
+                            >
+                                <Plus size={20} />
+                            </button>
+                        </div>
+
+                        <div className="flex items-center justify-center gap-4 mb-10">
+                            <span className="text-6xl text-white font-bold tracking-tighter">${totalPrice}</span>
+                            <div className="text-left">
+                                <span className="text-accent font-bold block leading-none">USD</span>
+                                <span className="text-white/20 text-sm font-medium">one-time</span>
+                            </div>
+                        </div>
+
+                        <div className="space-y-4 mb-12 text-left flex-grow">
+                            <div className="flex items-center gap-3">
+                                <div className="w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                                    <Check size={14} className="text-accent" />
+                                </div>
+                                <span className="text-white/60 font-medium">Everything in Lifetime</span>
+                            </div>
+                            <div className="flex items-center gap-3">
+                                <div className="w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                                    <Check size={14} className="text-accent" />
+                                </div>
+                                <span className="text-white/60 font-medium">Centralized license management</span>
+                            </div>
+                            <div className="flex items-center gap-3">
+                                <div className="w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                                    <Check size={14} className="text-accent" />
+                                </div>
+                                <span className="text-white/60 font-medium">Best value for teams</span>
+                            </div>
+                        </div>
+
+                        <button className="w-full bg-accent text-white font-bold py-5 rounded-2xl hover:opacity-90 transition-all duration-300 transform active:scale-95 text-lg">
+                            Buy for {deviceCount} Devices
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <p className="text-white/20 text-xs mt-12">
+                14-day money back guarantee. No questions asked.
+            </p>
+        </section>
+    );
+}
