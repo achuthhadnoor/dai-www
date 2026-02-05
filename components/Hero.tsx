@@ -5,7 +5,7 @@ import { Play } from "lucide-react";
 
 export default function Hero() {
     return (
-        <section className="relative pt-32 pb-20 px-6 flex flex-col  max-w-5xl mx-auto overflow-hidden">
+        <section className="relative pt-32 pb-20 px-6 flex flex-col  max-w-7xl mx-auto overflow-hidden">
             {/* Logo */}
             <div className="mb-8 animate-in fade-in slide-in-from-bottom-4 duration-1000">
                 <div className="relative w-20 h-20 rounded-2xl overflow-hidden shadow-2xl border border-white/10 group">

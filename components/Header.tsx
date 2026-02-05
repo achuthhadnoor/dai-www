@@ -9,15 +9,15 @@ export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     const navLinks = [
-        { name: "Home", href: "#" },
-        { name: "Buy a license", href: "#" },
-        { name: "Blog", href: "#" },
-        { name: "Documentation", href: "#" },
-        { name: "Download", href: "#" },
+        { name: "Home", href: "/" },
+        { name: "Buy a license", href: "/buy" },
+        { name: "Blog", href: "/blog" },
+        { name: "Documentation", href: "/docs" },
+        { name: "Download", href: "/download" },
     ];
 
     return (
-        <div className="flex max-w-5xl mx-auto">
+        <div className="flex max-w-7xl mx-auto">
             <header className="fixed top-6 z-50 w-[calc(100%-2rem)] max-w-fit">
                 <nav className="bg-black/95 backdrop-blur-md rounded-full p-1.5 flex items-center justify-between border border-white/10 shadow-2xl transition-all duration-300">
                     {/* Mobile Menu Button */}
