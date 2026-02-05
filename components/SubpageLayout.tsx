@@ -11,7 +11,7 @@ interface SubpageLayoutProps {
 
 export default function SubpageLayout({ children, title, subtitle }: SubpageLayoutProps) {
     return (
-        <main className="min-h-screen bg-background">
+        <main className="min-h-screen bg-background pt-24">
 
             {/* Header Section */}
             <section className="pt-48 pb-20 px-6 max-w-7xl mx-auto">
