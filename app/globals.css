@@ -13,19 +13,17 @@
   --nav-bg: rgba(255, 255, 255, 0.5);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --accent: #ff4500;
-    --accent-light: #ff6b35;
-    --muted: #888888;
-    --card-bg: #141414;
-    --card-border: rgba(255, 255, 255, 0.05);
-    --glass-bg: rgba(20, 20, 20, 0.7);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --nav-bg: rgba(255, 255, 255, 0.05);
-  }
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --accent: #ff4500;
+  --accent-light: #ff6b35;
+  --muted: #888888;
+  --card-bg: #141414;
+  --card-border: rgba(255, 255, 255, 0.05);
+  --glass-bg: rgba(20, 20, 20, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --nav-bg: rgba(255, 255, 255, 0.05);
 }
 
 @theme inline {

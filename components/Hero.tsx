@@ -34,17 +34,17 @@ export default function Hero() {
                 <button className="btn-primary px-8 py-4 text-lg w-full sm:w-auto">
                     Download for Mac
                 </button>
-                <button className="flex items-center gap-3 bg-foreground/5 dark:bg-white/5 hover:bg-foreground/10 dark:hover:bg-white/10 text-foreground dark:text-white px-8 py-4 rounded-full border border-foreground/10 dark:border-white/10 transition-all group w-full sm:w-auto">
+                <button className="flex items-center gap-3 bg-foreground/5 hover:bg-foreground/10 text-foreground px-8 py-4 rounded-full border border-border transition-all group w-full sm:w-auto">
                     <span className="font-semibold">Buy now</span>
                     <div className="flex items-center gap-2">
-                        <span className="text-foreground/40 dark:text-white/40 line-through text-sm">$19</span>
+                        <span className="text-foreground/40 line-through text-sm">$19</span>
                         <span className="text-accent font-bold">$9</span>
                     </div>
                 </button>
             </div>
 
             {/* Demo Video */}
-            <div className="relative w-full aspect-video rounded-3xl overflow-hidden border border-foreground/10 dark:border-white/10 bg-foreground/5 dark:bg-white/5 shadow-2xl group animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-700">
+            <div className="relative w-full aspect-video rounded-3xl overflow-hidden border border-border bg-foreground/5 shadow-2xl group animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-700">
                 <video
                     className="absolute inset-0 w-full h-full object-contain"
                     autoPlay
@@ -57,7 +57,7 @@ export default function Hero() {
                 </video>
 
                 {/* Subtle glass effect at the bottom */}
-                <div className="absolute bottom-6 left-6 right-6 p-6 backdrop-blur-md bg-background/40 border border-foreground/10 dark:border-white/10 rounded-2xl z-20 flex items-center justify-between text-left opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute bottom-6 left-6 right-6 p-6 backdrop-blur-md bg-background/40 border border-border rounded-2xl z-20 flex items-center justify-between text-left opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                     <div>
                         <p className="text-foreground font-semibold">Native macOS Design</p>
                         <p className="text-foreground/60 text-sm">See how Dai integrates perfectly with your workflow.</p>
@@ -66,7 +66,7 @@ export default function Hero() {
             </div>
 
             {/* Decorative background glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-4xl max-h-[600px] bg-accent/20 blur-[120px] rounded-full -z-10 opacity-20 dark:opacity-30" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-4xl max-h-[600px] bg-accent/20 blur-[120px] rounded-full -z-10 opacity-20" />
         </section>
     );
 }
