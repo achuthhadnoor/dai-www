@@ -20,10 +20,10 @@ export default function Pricing() {
         <section className="py-24 px-6 max-w-6xl mx-auto text-center" id="pricing">
             <div className="mb-16">
                 <h2 className="text-accent font-bold uppercase tracking-widest text-sm mb-4">Pricing</h2>
-                <h3 className="text-4xl md:text-6xl font-bold text-white tracking-tight">
+                <h3 className="text-4xl md:text-6xl font-bold text-foreground tracking-tight">
                     Simple, one-time payment.
                 </h3>
-                <p className="text-white/40 mt-6 text-lg max-w-2xl mx-auto">
+                <p className="text-foreground/40 mt-6 text-lg max-w-2xl mx-auto">
                     No subscriptions. No hidden fees. Just a beautiful calendar for life.
                 </p>
             </div>
@@ -33,15 +33,15 @@ export default function Pricing() {
                 <div className="relative group">
                     <div className="absolute inset-0 bg-accent/20 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-10" />
 
-                    <div className="bg-white/5 border border-white/10 rounded-[3rem] p-10 backdrop-blur-xl shadow-2xl relative overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:bg-white/10 h-full flex flex-col">
+                    <div className="bg-card border border-border rounded-[3rem] p-10 backdrop-blur-xl shadow-2xl relative overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:bg-foreground/[0.03] h-full flex flex-col">
                         <div className="mb-8">
-                            <h4 className="text-2xl font-bold text-white mb-2">Lifetime License</h4>
-                            <p className="text-white/40 font-medium">Single Device</p>
+                            <h4 className="text-2xl font-bold text-foreground mb-2">Lifetime License</h4>
+                            <p className="text-foreground/40 font-medium">Single Device</p>
                         </div>
 
                         <div className="flex items-center justify-center gap-4 mb-10">
-                            <span className="text-3xl text-white/20 line-through font-bold">$19</span>
-                            <span className="text-6xl text-white font-bold tracking-tighter">$9</span>
+                            <span className="text-3xl text-foreground/20 line-through font-bold">$19</span>
+                            <span className="text-6xl text-foreground font-bold tracking-tighter">$9</span>
                             <span className="text-accent font-bold self-end mb-2">USD</span>
                         </div>
 
@@ -51,12 +51,12 @@ export default function Pricing() {
                                     <div className="w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
                                         <Check size={14} className="text-accent" />
                                     </div>
-                                    <span className="text-white/60 font-medium">{feature}</span>
+                                    <span className="text-foreground/60 font-medium">{feature}</span>
                                 </div>
                             ))}
                         </div>
 
-                        <button className="w-full bg-white text-black font-bold py-5 rounded-2xl hover:bg-accent transition-all duration-300 transform active:scale-95 text-lg">
+                        <button className="w-full bg-foreground text-background font-bold py-5 rounded-2xl hover:bg-accent hover:text-white transition-all duration-300 transform active:scale-95 text-lg">
                             Get Dai for Mac
                         </button>
                     </div>
@@ -66,30 +66,30 @@ export default function Pricing() {
                 <div className="relative group">
                     <div className="absolute inset-0 bg-accent/20 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-10" />
 
-                    <div className="bg-white/5 border border-white/10 rounded-[3rem] p-10 backdrop-blur-xl shadow-2xl relative overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:bg-white/10 h-full flex flex-col border-accent/20">
+                    <div className="bg-card border border-border rounded-[3rem] p-10 backdrop-blur-xl shadow-2xl relative overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:bg-foreground/[0.03] h-full flex flex-col border-accent/20">
                         <div className="mb-8">
-                            <h4 className="text-2xl font-bold text-white mb-2">Family & Team</h4>
-                            <p className="text-white/40 font-medium">Multiple Devices</p>
+                            <h4 className="text-2xl font-bold text-foreground mb-2">Family & Team</h4>
+                            <p className="text-foreground/40 font-medium">Multiple Devices</p>
                         </div>
 
                         {/* Quantity Selector */}
-                        <div className="bg-white/5 rounded-2xl p-4 mb-8 flex items-center justify-between border border-white/10">
+                        <div className="bg-foreground/[0.03] rounded-2xl p-4 mb-8 flex items-center justify-between border border-border">
                             <button
                                 onClick={() => setDeviceCount(Math.max(2, deviceCount - 1))}
-                                className="w-12 h-12 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors"
+                                className="w-12 h-12 rounded-xl bg-foreground/5 hover:bg-foreground/10 flex items-center justify-center text-foreground transition-colors"
                                 aria-label="Decrease device count"
                             >
                                 <Minus size={20} />
                             </button>
 
                             <div className="text-center">
-                                <span className="text-3xl font-bold text-white block">{deviceCount}</span>
-                                <span className="text-white/40 text-xs uppercase font-bold tracking-widest">Devices</span>
+                                <span className="text-3xl font-bold text-foreground block">{deviceCount}</span>
+                                <span className="text-foreground/40 text-xs uppercase font-bold tracking-widest">Devices</span>
                             </div>
 
                             <button
                                 onClick={() => setDeviceCount(deviceCount + 1)}
-                                className="w-12 h-12 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors"
+                                className="w-12 h-12 rounded-xl bg-foreground/5 hover:bg-foreground/10 flex items-center justify-center text-foreground transition-colors"
                                 aria-label="Increase device count"
                             >
                                 <Plus size={20} />
@@ -97,10 +97,10 @@ export default function Pricing() {
                         </div>
 
                         <div className="flex items-center justify-center gap-4 mb-10">
-                            <span className="text-6xl text-white font-bold tracking-tighter">${totalPrice}</span>
+                            <span className="text-6xl text-foreground font-bold tracking-tighter">${totalPrice}</span>
                             <div className="text-left">
                                 <span className="text-accent font-bold block leading-none">USD</span>
-                                <span className="text-white/20 text-sm font-medium">one-time</span>
+                                <span className="text-foreground/20 text-sm font-medium">one-time</span>
                             </div>
                         </div>
 
@@ -109,19 +109,19 @@ export default function Pricing() {
                                 <div className="w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
                                     <Check size={14} className="text-accent" />
                                 </div>
-                                <span className="text-white/60 font-medium">Everything in Lifetime</span>
+                                <span className="text-foreground/60 font-medium">Everything in Lifetime</span>
                             </div>
                             <div className="flex items-center gap-3">
                                 <div className="w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
                                     <Check size={14} className="text-accent" />
                                 </div>
-                                <span className="text-white/60 font-medium">Centralized license management</span>
+                                <span className="text-foreground/60 font-medium">Centralized license management</span>
                             </div>
                             <div className="flex items-center gap-3">
                                 <div className="w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
                                     <Check size={14} className="text-accent" />
                                 </div>
-                                <span className="text-white/60 font-medium">Best value for teams</span>
+                                <span className="text-foreground/60 font-medium">Best value for teams</span>
                             </div>
                         </div>
 
@@ -132,7 +132,7 @@ export default function Pricing() {
                 </div>
             </div>
 
-            <p className="text-white/20 text-xs mt-12">
+            <p className="text-foreground/20 text-xs mt-12">
                 14-day money back guarantee. No questions asked.
             </p>
         </section>

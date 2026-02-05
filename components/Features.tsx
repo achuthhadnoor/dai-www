@@ -116,9 +116,9 @@ export default function Features() {
         <section className="py-24 px-6 max-w-7xl mx-auto">
             <div className="mb-16">
                 <h2 className="text-accent font-bold uppercase tracking-widest text-sm mb-4">Features</h2>
-                <h3 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight">
+                <h3 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
                     Everything you need <br />
-                    <span className="text-white/40 font-medium">to stay on top of your day.</span>
+                    <span className="text-foreground/40 font-medium">to stay on top of your day.</span>
                 </h3>
             </div>
 
@@ -126,17 +126,17 @@ export default function Features() {
                 {features.map((feature, index) => (
                     <div
                         key={index}
-                        className={`bg-white/5 border border-white/10 rounded-[2rem] p-8 hover:bg-white/10 transition-all duration-300 group flex flex-col justify-between overflow-hidden relative ${feature.className}`}
+                        className={`bg-card border border-border rounded-[2rem] p-8 hover:bg-foreground/[0.03] transition-all duration-300 group flex flex-col justify-between overflow-hidden relative ${feature.className}`}
                     >
                         <div className="relative z-10">
                             <span className="text-accent/60 text-[10px] font-bold uppercase tracking-widest mb-4 block">{feature.category}</span>
-                            <h4 className="text-xl md:text-2xl font-bold text-white mb-3 tracking-tight">{feature.title}</h4>
-                            <p className="text-white/40 leading-relaxed font-medium text-[15px]">{feature.description}</p>
+                            <h4 className="text-xl md:text-2xl font-bold text-foreground mb-3 tracking-tight">{feature.title}</h4>
+                            <p className="text-foreground/40 leading-relaxed font-medium text-[15px]">{feature.description}</p>
                         </div>
 
                         {/* Subtle background glow on hover */}
                         <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 blur-[60px] rounded-full group-hover:bg-accent/10 transition-all duration-500 -z-10" />
-                        <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/5 blur-[40px] rounded-full group-hover:bg-white/10 transition-all duration-500 -z-10" />
+                        <div className="absolute bottom-0 left-0 w-32 h-32 bg-foreground/5 blur-[40px] rounded-full group-hover:bg-foreground/10 transition-all duration-500 -z-10" />
                     </div>
                 ))}
             </div>

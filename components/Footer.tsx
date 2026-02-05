@@ -35,20 +35,20 @@ export default function Footer() {
     };
 
     return (
-        <footer className="bg-black pt-32 pb-6 px-6 relative overflow-hidden">
+        <footer className="bg-background pt-32 pb-6 px-6 relative overflow-hidden border-t border-border/50">
             <div className="max-w-7xl mx-auto">
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-12 mb-32">
                     {/* Brand Column */}
                     <div className="col-span-2 md:col-span-3 lg:col-span-1">
-                        <Link href="/" className="relative w-10 h-10 block rounded-xl overflow-hidden mb-6 border border-white/10 hover:opacity-80 transition-opacity">
+                        <Link href="/" className="relative w-10 h-10 block rounded-xl overflow-hidden mb-6 border border-border hover:opacity-80 transition-opacity bg-foreground p-1">
                             <Image
                                 src="/dia.png"
                                 alt="Dai Logo"
                                 fill
-                                className="object-cover"
+                                className="object-cover p-1.5"
                             />
                         </Link>
-                        <p className="text-white/40 text-[13px] leading-relaxed max-w-[200px]">
+                        <p className="text-foreground/40 text-[13px] leading-relaxed max-w-[200px]">
                             © 2026 Dai, LLC. All rights reserved.
                         </p>
                     </div>
@@ -56,7 +56,7 @@ export default function Footer() {
                     {/* Nav Columns */}
                     {Object.entries(footerLinks).map(([category, links]) => (
                         <div key={category}>
-                            <h4 className="text-white font-bold text-[13px] uppercase tracking-widest mb-6">
+                            <h4 className="text-foreground font-bold text-[13px] uppercase tracking-widest mb-6">
                                 {category}
                             </h4>
                             <ul className="flex flex-col gap-3">
@@ -64,7 +64,7 @@ export default function Footer() {
                                     <li key={link.name}>
                                         <Link
                                             href={link.href}
-                                            className="text-white/40 hover:text-white transition-colors text-[14px] font-medium"
+                                            className="text-foreground/40 hover:text-foreground transition-colors text-[14px] font-medium"
                                         >
                                             {link.name}
                                         </Link>
@@ -77,7 +77,7 @@ export default function Footer() {
 
                 {/* Massive Background Text */}
                 <div className="mt-20 select-none">
-                    <h2 className="text-[25vw] font-black text-center leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white/[0.05] to-transparent">
+                    <h2 className="text-[25vw] font-black text-center leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-foreground/[0.05] to-transparent">
                         DAI
                     </h2>
                 </div>

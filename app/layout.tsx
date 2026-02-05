@@ -24,6 +24,7 @@ export const metadata: Metadata = {
 };
 
 import Header from "@/components/Header";
+import { Providers } from "./providers";
 
 export default function RootLayout({
   children,
@@ -31,13 +32,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground transition-colors duration-300`}
       >
-        <div className="gradient-bg" />
-        <Header />
-        {children}
+        <Providers>
+          <div className="gradient-bg opacity-50 dark:opacity-100" />
+          <Header />
+          {children}
+        </Providers>
       </body>
     </html>
   );
