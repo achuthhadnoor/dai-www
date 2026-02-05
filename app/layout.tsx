@@ -13,13 +13,33 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dai.app"),
   title: "Dai — Menu Bar Calendar for Mac",
   description: "A beautiful menu bar calendar for macOS with meeting reminders. Join Zoom, Meet, or Teams with one click. Never miss a meeting again.",
-  keywords: ["calendar", "mac", "menu bar", "meetings", "reminders", "zoom", "google meet", "teams"],
+  keywords: ["calendar", "mac", "menu bar", "meetings", "reminders", "zoom", "google meet", "teams", "productivity"],
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon-32x32.png", sizes: "32x32" },
+      { url: "/favicon-16x16.png", sizes: "16x16" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
   openGraph: {
     title: "Dai — Menu Bar Calendar for Mac",
     description: "A beautiful menu bar calendar for macOS with meeting reminders. Join Zoom, Meet, or Teams with one click.",
+    url: "https://dai.app",
+    siteName: "Dai",
     type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dai — Menu Bar Calendar for Mac",
+    description: "A beautiful menu bar calendar for macOS with meeting reminders. Join Zoom, Meet, or Teams with one click.",
+  },
+  alternates: {
+    canonical: "/",
   },
 };
 
