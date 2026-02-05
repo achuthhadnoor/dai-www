@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Plus, Minus } from "lucide-react";
+import { Check, Plus, Minus, Loader2 } from "lucide-react";
 
 export default function Pricing() {
     const [deviceCount, setDeviceCount] = useState(2);
+    const [loadingType, setLoadingType] = useState<"single" | "multi" | null>(null);
     const pricePerDevice = 8;
     const totalPrice = deviceCount * pricePerDevice;
 
@@ -15,6 +16,45 @@ export default function Pricing() {
         "Priority support",
         "Early access to AI features",
     ];
+
+    const handleCheckout = async (type: "single" | "multi") => {
+        try {
+            setLoadingType(type);
+
+            const quantity = type === "single" ? 1 : deviceCount;
+            // Map to Polar Product Price IDs
+            const priceId = type === "single"
+                ? process.env.NEXT_PUBLIC_POLAR_SINGLE_PRICE_ID
+                : process.env.NEXT_PUBLIC_POLAR_MULTI_PRICE_ID;
+
+            const response = await fetch("/api/checkout", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    quantity,
+                    priceId,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (data.error) {
+                console.error("Checkout error:", data.error);
+                alert("Something went wrong. Please try again.");
+                setLoadingType(null);
+                return;
+            }
+
+            if (data.url) {
+                window.location.href = data.url;
+            }
+        } catch (err) {
+            console.error("Polar checkout failed:", err);
+            setLoadingType(null);
+        }
+    };
 
     return (
         <section className="py-24 px-6 max-w-6xl mx-auto text-center" id="pricing">
@@ -56,8 +96,16 @@ export default function Pricing() {
                             ))}
                         </div>
 
-                        <button className="w-full bg-foreground text-background font-bold py-5 rounded-2xl hover:bg-accent hover:text-white transition-all duration-300 transform active:scale-95 text-lg">
-                            Get Dai for Mac
+                        <button
+                            disabled={loadingType !== null}
+                            onClick={() => handleCheckout("single")}
+                            className="w-full bg-foreground text-background font-bold py-5 rounded-2xl hover:bg-accent hover:text-white transition-all duration-300 transform active:scale-95 text-lg flex items-center justify-center gap-2 group"
+                        >
+                            {loadingType === "single" ? (
+                                <Loader2 className="animate-spin" size={20} />
+                            ) : (
+                                "Get Dai for Mac"
+                            )}
                         </button>
                     </div>
                 </div>
@@ -75,8 +123,9 @@ export default function Pricing() {
                         {/* Quantity Selector */}
                         <div className="bg-foreground/[0.03] rounded-2xl p-4 mb-8 flex items-center justify-between border border-border">
                             <button
+                                disabled={loadingType !== null}
                                 onClick={() => setDeviceCount(Math.max(2, deviceCount - 1))}
-                                className="w-12 h-12 rounded-xl bg-foreground/5 hover:bg-foreground/10 flex items-center justify-center text-foreground transition-colors"
+                                className="w-12 h-12 rounded-xl bg-foreground/5 hover:bg-foreground/10 flex items-center justify-center text-foreground transition-colors disabled:opacity-50"
                                 aria-label="Decrease device count"
                             >
                                 <Minus size={20} />
@@ -88,8 +137,9 @@ export default function Pricing() {
                             </div>
 
                             <button
+                                disabled={loadingType !== null}
                                 onClick={() => setDeviceCount(deviceCount + 1)}
-                                className="w-12 h-12 rounded-xl bg-foreground/5 hover:bg-foreground/10 flex items-center justify-center text-foreground transition-colors"
+                                className="w-12 h-12 rounded-xl bg-foreground/5 hover:bg-foreground/10 flex items-center justify-center text-foreground transition-colors disabled:opacity-50"
                                 aria-label="Increase device count"
                             >
                                 <Plus size={20} />
@@ -125,8 +175,16 @@ export default function Pricing() {
                             </div>
                         </div>
 
-                        <button className="w-full bg-accent text-white font-bold py-5 rounded-2xl hover:opacity-90 transition-all duration-300 transform active:scale-95 text-lg">
-                            Buy for {deviceCount} Devices
+                        <button
+                            disabled={loadingType !== null}
+                            onClick={() => handleCheckout("multi")}
+                            className="w-full bg-accent text-white font-bold py-5 rounded-2xl hover:opacity-90 transition-all duration-300 transform active:scale-95 text-lg flex items-center justify-center gap-2"
+                        >
+                            {loadingType === "multi" ? (
+                                <Loader2 className="animate-spin" size={20} />
+                            ) : (
+                                `Buy for ${deviceCount} Devices`
+                            )}
                         </button>
                     </div>
                 </div>
