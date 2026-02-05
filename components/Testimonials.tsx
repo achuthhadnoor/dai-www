@@ -28,67 +28,90 @@ export default function Testimonials() {
                         <button
                             onClick={prev}
                             className="p-4 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white transition-all transform active:scale-90"
+                            aria-label="Previous testimonial"
                         >
                             <ChevronLeft size={24} />
                         </button>
                         <button
                             onClick={next}
                             className="p-4 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white transition-all transform active:scale-90"
+                            aria-label="Next testimonial"
                         >
                             <ChevronRight size={24} />
                         </button>
                     </div>
                 </div>
 
-                <div className="relative w-full max-w-[450px] h-[400px] perspective-1000">
+                {/* Deck Container with Perspective */}
+                <div className="relative w-full max-w-[450px] h-[450px]" style={{ perspective: "1500px" }}>
                     {testimonialsData.map((t, i) => {
-                        // Logic for card positions
+                        // Calculate distance from current index
                         const offset = (i - currentIndex + testimonialsData.length) % testimonialsData.length;
                         const isTop = offset === 0;
-                        const isActive = offset < 3; // Show only top 3 cards for depth
+                        const isBack = offset >= 2;
+                        const isActive = offset < 3;
 
-                        if (!isActive) return null;
+                        // Animation values
+                        // If it's the top card, no X offset. If it's shuffling to the back, slide it out.
+                        const xOffset = 0;
+                        const yOffset = offset * 20;
+                        const zOffset = -offset * 50;
+                        const scale = 1 - offset * 0.05;
+                        const rotate = (i % 2 === 0 ? 1 : -1) * (offset * 2);
+
+                        // Opacity: Top card is fully opaque, others fade out quickly
+                        const opacity = isTop ? 1 : offset === 1 ? 0.6 : offset === 2 ? 0.3 : 0;
 
                         return (
                             <div
                                 key={i}
-                                className="absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                                className="absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] will-change-transform"
                                 style={{
-                                    transform: `translateY(${offset * 12}px) scale(${1 - offset * 0.05})`,
+                                    transform: `translate3d(${xOffset}px, ${yOffset}px, ${zOffset}px) rotateZ(${rotate}deg) scale(${scale})`,
                                     zIndex: testimonialsData.length - offset,
-                                    opacity: 1 - offset * 0.3,
-                                    visibility: offset >= 3 ? "hidden" : "visible",
+                                    opacity: isActive ? opacity : 0,
+                                    visibility: isActive ? "visible" : "hidden",
+                                    pointerEvents: isTop ? "auto" : "none",
                                 }}
                             >
-                                <div className={`bg-black/40 backdrop-blur-xl border border-white/10 rounded-[2.5rem] p-10 h-full flex flex-col justify-between shadow-2xl ${isTop ? "border-accent/30 shadow-accent/5" : ""}`}>
-                                    <div>
+                                <div
+                                    className={`bg-black/95 backdrop-blur-2xl border border-white/10 rounded-[3rem] p-10 h-full flex flex-col justify-between shadow-2xl transition-all duration-500
+                    ${isTop ? "border-accent/40 shadow-accent/10 ring-1 ring-accent/10" : "border-white/5"}
+                  `}
+                                >
+                                    <div className={isTop ? "opacity-100" : "opacity-0 transition-opacity duration-300"}>
                                         <div className="flex items-center gap-4 mb-8">
-                                            <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-white/10 bg-white/5">
-                                                <Image src="/dia.png" alt={t.name} fill className="object-cover p-2" />
+                                            <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-white/10 bg-white/5 p-1">
+                                                <Image
+                                                    src="/dia.png"
+                                                    alt={t.name}
+                                                    fill
+                                                    className="object-contain p-2"
+                                                />
                                             </div>
                                             <div>
                                                 <h4 className="text-white font-bold text-lg">{t.name}</h4>
-                                                <span className="text-accent text-xs font-bold uppercase tracking-widest">{t.tag}</span>
+                                                <span className="text-accent text-[10px] font-bold uppercase tracking-widest">{t.tag}</span>
                                             </div>
                                         </div>
-                                        <p className="text-white/80 text-xl leading-relaxed italic font-medium">
+                                        <p className="text-white/90 text-xl md:text-2xl leading-relaxed italic font-medium tracking-tight">
                                             "{t.message}"
                                         </p>
                                     </div>
 
-                                    <div className="mt-8 flex items-center justify-between border-t border-white/5 pt-6">
+                                    <div className={`mt-8 flex items-center justify-between border-t border-white/5 pt-8 ${isTop ? "opacity-100" : "opacity-0 transition-opacity duration-300"}`}>
                                         <a
                                             href={t.source}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-white/40 hover:text-white transition-colors flex items-center gap-2 text-sm font-medium"
+                                            className="text-white/40 hover:text-white transition-colors flex items-center gap-2 text-sm font-bold group"
                                         >
-                                            <ExternalLink size={16} />
-                                            View Source
+                                            <ExternalLink size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                                            View Post
                                         </a>
-                                        <div className="flex gap-1">
+                                        <div className="flex gap-1.5">
                                             {[1, 2, 3, 4, 5].map((s) => (
-                                                <div key={s} className="w-1.5 h-1.5 rounded-full bg-accent/40" />
+                                                <div key={s} className={`w-1.5 h-1.5 rounded-full ${isTop ? "bg-accent/60" : "bg-white/10"}`} />
                                             ))}
                                         </div>
                                     </div>
