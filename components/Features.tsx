@@ -1,145 +1,206 @@
 "use client";
 
-const features = [
-    {
-        title: "Intelligent Scrolling",
-        description: "Automatically scrolls to the next upcoming event on app launch.",
-        category: "Smart Agenda",
-        className: "md:col-span-1 md:row-span-2",
-    },
+import { useState } from "react";
+import {
+    Calendar,
+    Video,
+    MousePointer2,
+    Layers,
+    Clock,
+    Plus,
+    Settings,
+    BarChart3,
+    ChevronDown,
+    Globe,
+    Sun,
+    Bell,
+    Palette,
+    Coffee,
+    LayoutGrid,
+    Search
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const highlightFeatures = [
     {
         title: "Meeting Integration",
-        description: "One-click video icon to join Zoom, Teams, or Google Meet calls directly.",
-        category: "Smart Agenda",
+        description: "One-click video icon to join Zoom, Teams, or Google Meet calls directly. Never hunt for links again.",
+        category: "Productivity",
+        icon: Video,
         className: "md:col-span-2 md:row-span-1",
-    },
-    {
-        title: "Event Density",
-        description: "Switch between Compact, Cozy, and Airy views.",
-        category: "Smart Agenda",
-        className: "md:col-span-1 md:row-span-1",
-    },
-    {
-        title: "All-Day Summary",
-        description: "Dedicated banner for all-day events at the top of each day.",
-        category: "Smart Agenda",
-        className: "md:col-span-1 md:row-span-1",
-    },
-    {
-        title: "Quick Jump to Today",
-        description: "Floating \"Today\" button that appears when scrolling away.",
-        category: "Smart Agenda",
-        className: "md:col-span-2 md:row-span-1",
-    },
-    {
-        title: "Quick Create",
-        description: "One-tap \"+\" button to open the event creation HUD.",
-        category: "App Header",
-        className: "md:col-span-1 md:row-span-1",
-    },
-    {
-        title: "Settings Access",
-        description: "Quick access to app preferences and customization.",
-        category: "App Header",
-        className: "md:col-span-1 md:row-span-1",
-    },
-    {
-        title: "Multi-Scale Progress",
-        description: "Toggleable progress bars for Year (Y), Month (M), and Today (T).",
-        category: "Year & Time Progress",
-        className: "md:col-span-1 md:row-span-1",
-    },
-    {
-        title: "Event Countdown",
-        description: "Live countdown to your next meeting directly in the progress section.",
-        category: "Year & Time Progress",
-        className: "md:col-span-1 md:row-span-1",
+        color: "bg-blue-500/10",
+        accent: "text-blue-400"
     },
     {
         title: "Week/Month Toggle",
-        description: "Expandable/collapsible grid to switch between weekly and monthly overview.",
-        category: "Interactive Calendar",
-        className: "md:col-span-2 md:row-span-2",
+        description: "A buttery-smooth calendar grid that adapts as you plan your upcoming schedule.",
+        category: "Interface",
+        icon: Calendar,
+        className: "md:col-span-1 md:row-span-2",
+        color: "bg-purple-500/10",
+        accent: "text-purple-400"
     },
     {
-        title: "Event Indicators",
-        description: "Subtle dots under dates representing scheduled activities.",
-        category: "Interactive Calendar",
+        title: "Intelligent Scrolling",
+        description: "Automatically lands on your next event on launch so you're always aligned with the present.",
+        category: "Smart Agenda",
+        icon: MousePointer2,
         className: "md:col-span-1 md:row-span-1",
+        color: "bg-amber-500/10",
+        accent: "text-amber-400"
     },
     {
-        title: "Week Numbers",
-        description: "Optional ISO week number display on the left margin.",
-        category: "Interactive Calendar",
+        title: "All-Day Summary",
+        description: "Your all-day events, prioritized and neatly organized at the top of your agenda view.",
+        category: "Organization",
+        icon: Layers,
         className: "md:col-span-1 md:row-span-1",
+        color: "bg-emerald-500/10",
+        accent: "text-emerald-400"
     },
     {
-        title: "Horizontal TZ Bar",
-        description: "Scrollable bar showing multiple configured secondary time zones.",
-        category: "Global Time Zones",
+        title: "Global Time Zones",
+        description: "Monitor multiple cities with a horizontal scrollbar. Sunset & sunrise icons adapt in real-time.",
+        category: "Global",
+        icon: Globe,
         className: "md:col-span-2 md:row-span-1",
-    },
-    {
-        title: "Time-of-Day Icons",
-        description: "Adaptive sun/moon icons based on the local time of each city.",
-        category: "Global Time Zones",
-        className: "md:col-span-1 md:row-span-1",
+        color: "bg-cyan-500/10",
+        accent: "text-cyan-400"
     },
     {
         title: "Meeting Bar",
-        description: "Persistent countdown timer in the macOS Menu Bar.",
-        category: "Pro Features",
+        description: "A persistent, clean countdown in your macOS Menu Bar. The ultimate glanceable reminder.",
+        category: "Pro",
+        icon: Bell,
         className: "md:col-span-1 md:row-span-1",
-    },
-    {
-        title: "Work Hours Guard",
-        description: "Option to hide meeting reminders outside of work hours.",
-        category: "Pro Features",
-        className: "md:col-span-1 md:row-span-1",
-    },
-    {
-        title: "Accent Theming",
-        description: "Custom hex color support to match your personality.",
-        category: "Pro Features",
-        className: "md:col-span-1 md:row-span-1",
-    },
-    {
-        title: "Meeting Snooze",
-        description: "Right-click menu actions to snooze meetings.",
-        category: "Pro Features",
-        className: "md:col-span-1 md:row-span-1",
-    },
+        color: "bg-pink-500/10",
+        accent: "text-pink-400"
+    }
+];
+
+const allFeatures = [
+    { title: "Meeting Integration", icon: Video, category: "Automation" },
+    { title: "Week/Month Toggle", icon: Calendar, category: "View" },
+    { title: "Intelligent Scrolling", icon: MousePointer2, category: "Smart" },
+    { title: "All-Day Summary", icon: Layers, category: "Organization" },
+    { title: "Quick Jump to Today", icon: Clock, category: "Nav" },
+    { title: "Quick Create HUD", icon: Plus, category: "Creation" },
+    { title: "Settings HUD", icon: Settings, category: "System" },
+    { title: "Y/M/T Progress", icon: BarChart3, category: "Status" },
+    { title: "Meeting Countdown", icon: Bell, category: "Status" },
+    { title: "Event Indicators", icon: ChevronDown, category: "Detail" },
+    { title: "Week Numbers", icon: LayoutGrid, category: "View" },
+    { title: "Horizontal TZ Bar", icon: Globe, category: "Global" },
+    { title: "Day/Night Icons", icon: Sun, category: "Visual" },
+    { title: "Work Hours Guard", icon: Coffee, category: "Privacy" },
+    { title: "Accent Theming", icon: Palette, category: "UI" },
+    { title: "Meeting Snooze", icon: Bell, category: "Utility" },
+    { title: "Global Search", icon: Search, category: "Nav" },
 ];
 
 export default function Features() {
+    const [view, setView] = useState<"highlights" | "all">("highlights");
+
     return (
-        <section className="py-24 px-6 max-w-7xl mx-auto">
-            <div className="mb-16">
-                <h2 className="text-accent font-bold uppercase tracking-widest text-sm mb-4">Features</h2>
-                <h3 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
-                    Everything you need <br />
-                    <span className="text-foreground/40 font-medium">to stay on top of your day.</span>
-                </h3>
-            </div>
+        <section className="py-24 px-6 max-w-7xl mx-auto" id="features">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+                <div>
+                    <h2 className="text-accent font-bold uppercase tracking-widest text-sm mb-4">Features</h2>
+                    <h3 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
+                        Everything you need <br />
+                        <span className="text-foreground/40 font-medium">to stay on top of your day.</span>
+                    </h3>
+                </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {features.map((feature, index) => (
-                    <div
-                        key={index}
-                        className={`bg-card border border-border rounded-[2rem] p-8 hover:bg-foreground/[0.03] transition-all duration-300 group flex flex-col justify-between overflow-hidden relative ${feature.className}`}
+                {/* View Toggle */}
+                <div className="inline-flex p-1.5 bg-foreground/[0.03] border border-border backdrop-blur-xl rounded-2xl self-start md:self-end">
+                    <button
+                        onClick={() => setView("highlights")}
+                        className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 ${view === "highlights"
+                                ? "bg-foreground text-background shadow-lg"
+                                : "text-foreground/40 hover:text-foreground/60"
+                            }`}
                     >
-                        <div className="relative z-10">
-                            <span className="text-accent/60 text-[10px] font-bold uppercase tracking-widest mb-4 block">{feature.category}</span>
-                            <h4 className="text-xl md:text-2xl font-bold text-foreground mb-3 tracking-tight">{feature.title}</h4>
-                            <p className="text-foreground/40 leading-relaxed font-medium text-[15px]">{feature.description}</p>
-                        </div>
-
-                        {/* Subtle background glow on hover */}
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 blur-[60px] rounded-full group-hover:bg-accent/10 transition-all duration-500 -z-10" />
-                        <div className="absolute bottom-0 left-0 w-32 h-32 bg-foreground/5 blur-[40px] rounded-full group-hover:bg-foreground/10 transition-all duration-500 -z-10" />
-                    </div>
-                ))}
+                        Highlights
+                    </button>
+                    <button
+                        onClick={() => setView("all")}
+                        className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 ${view === "all"
+                                ? "bg-foreground text-background shadow-lg"
+                                : "text-foreground/40 hover:text-foreground/60"
+                            }`}
+                    >
+                        Show all
+                    </button>
+                </div>
             </div>
+
+            <motion.div
+                layout
+                className="relative"
+            >
+                <AnimatePresence mode="wait">
+                    {view === "highlights" ? (
+                        <motion.div
+                            key="highlights"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.95 }}
+                            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+                        >
+                            {highlightFeatures.map((feature, index) => (
+                                <div
+                                    key={index}
+                                    className={`relative group bg-card border border-border rounded-[3rem] p-10 overflow-hidden transition-all duration-500 hover:bg-foreground/[0.02] hover:border-foreground/10 ${feature.className}`}
+                                >
+                                    <div className="relative z-10 flex flex-col h-full">
+                                        <div className={`w-14 h-14 rounded-2xl ${feature.color} flex items-center justify-center mb-10 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
+                                            <feature.icon className={`w-7 h-7 ${feature.accent}`} />
+                                        </div>
+
+                                        <div>
+                                            <span className="text-accent/60 text-[10px] font-bold uppercase tracking-widest mb-4 block">{feature.category}</span>
+                                            <h4 className="text-2xl md:text-3xl font-bold text-foreground mb-4 tracking-tight leading-tight">{feature.title}</h4>
+                                            <p className="text-foreground/40 leading-relaxed font-medium text-[16px] max-w-xs">{feature.description}</p>
+                                        </div>
+                                    </div>
+
+                                    {/* Glass Overlay Glow */}
+                                    <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-0" />
+                                    <div className="absolute bottom-[-10%] left-[-10%] w-48 h-48 bg-foreground/5 blur-[60px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-0" />
+                                </div>
+                            ))}
+                        </motion.div>
+                    ) : (
+                        <motion.div
+                            key="all"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4"
+                        >
+                            {allFeatures.map((feature, index) => (
+                                <motion.div
+                                    key={index}
+                                    initial={{ opacity: 0, scale: 0.9 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    transition={{ delay: index * 0.02 }}
+                                    className="bg-card border border-border rounded-[2rem] p-6 hover:bg-foreground/[0.03] transition-all duration-300 group flex items-start gap-4"
+                                >
+                                    <div className="w-10 h-10 rounded-xl bg-foreground/5 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/10 transition-colors">
+                                        <feature.icon size={18} className="text-foreground/40 group-hover:text-accent transition-colors" />
+                                    </div>
+                                    <div>
+                                        <h4 className="text-[15px] font-bold text-foreground tracking-tight leading-tight mb-1">{feature.title}</h4>
+                                        <span className="text-[10px] text-foreground/20 font-bold uppercase tracking-wider">{feature.category}</span>
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </motion.div>
         </section>
     );
 }
