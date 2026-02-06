@@ -16,13 +16,26 @@ export default function FeedbackForm() {
         e.preventDefault();
         setStatus("loading");
 
-        // Simulate API call
-        await new Promise((resolve) => setTimeout(resolve, 1500));
+        try {
+            const response = await fetch("/api/feedback", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData),
+            });
 
-        setStatus("success");
-        setFormData({ name: "", email: "", message: "" });
+            if (!response.ok) throw new Error("Failed to submit feedback");
 
-        setTimeout(() => setStatus("idle"), 3000);
+            setStatus("success");
+            setFormData({ name: "", email: "", message: "" });
+        } catch (error) {
+            console.error("Feedback error:", error);
+            setStatus("idle");
+            alert("Something went wrong. Please try again.");
+        } finally {
+            setTimeout(() => {
+                if (status === "success") setStatus("idle");
+            }, 3000);
+        }
     };
 
     return (

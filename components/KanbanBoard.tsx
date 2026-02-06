@@ -77,8 +77,7 @@ export default function KanbanBoard() {
                                 <motion.div
                                     key={item.id}
                                     initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
+                                    animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: idx * 0.1 }}
                                     className="p-5 rounded-2xl bg-foreground/[0.02] border border-border/10 hover:border-accent/20 transition-all group backdrop-blur-sm"
                                 >
