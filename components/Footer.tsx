@@ -6,7 +6,7 @@ import Link from "next/link";
 export default function Footer() {
     const footerLinks = {
         Company: [
-            { name: "Get in touch", href: "/contact" },
+            { name: "Get in touch", href: "mailto:support@trydai.com" },
             { name: "Follow on X", href: "https://x.com" },
             { name: "Terms of Use", href: "/terms" },
             { name: "Privacy Policy", href: "/privacy" },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import Image from "next/image";
 import testimonialsData from "@/data/testimonials.json";
 
@@ -99,18 +99,13 @@ export default function Testimonials() {
                                     </div>
 
                                     <div className={`mt-8 flex items-center justify-between border-t border-border pt-8 ${isTop ? "opacity-100" : "opacity-0 transition-opacity duration-300"}`}>
-                                        <a
-                                            href={t.source}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-foreground/40 hover:text-foreground transition-colors flex items-center gap-2 text-sm font-bold group"
-                                        >
-                                            <ExternalLink size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                                            View Post
-                                        </a>
-                                        <div className="flex gap-1.5">
-                                            {[1, 2, 3, 4, 5].map((s) => (
-                                                <div key={s} className={`w-1.5 h-1.5 rounded-full ${isTop ? "bg-accent/60" : "bg-foreground/10"}`} />
+                                        <div className="flex gap-1 text-accent">
+                                            {[1, 2, 3, 4, 5].map((star) => (
+                                                <Star
+                                                    key={star}
+                                                    size={16}
+                                                    className="fill-current"
+                                                />
                                             ))}
                                         </div>
                                     </div>

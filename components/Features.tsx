@@ -17,50 +17,51 @@ import {
     Palette,
     Coffee,
     LayoutGrid,
-    Search
+    Search,
+    List
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const highlightFeatures = [
     {
-        title: "Meeting Integration",
-        description: "One-click video icon to join Zoom, Teams, or Google Meet calls directly. Never hunt for links again.",
-        category: "Productivity",
-        icon: Video,
+        title: "Smart Reminders",
+        description: "Beautiful fullscreen alerts and subtle overlays that keep you context-aware without being intrusive.",
+        category: "Alerts",
+        icon: Bell,
         className: "md:col-span-2 md:row-span-1",
         color: "bg-blue-500/10",
         accent: "text-blue-400"
     },
     {
-        title: "Week/Month Toggle",
-        description: "A buttery-smooth calendar grid that adapts as you plan your upcoming schedule.",
-        category: "Interface",
-        icon: Calendar,
+        title: "Y/M/T Progress",
+        description: "Stay mindful of your time with Year, Month, and Today progress bars right in your menu bar.",
+        category: "Insights",
+        icon: BarChart3,
         className: "md:col-span-1 md:row-span-2",
         color: "bg-purple-500/10",
         accent: "text-purple-400"
     },
     {
-        title: "Intelligent Scrolling",
-        description: "Automatically lands on your next event on launch so you're always aligned with the present.",
-        category: "Smart Agenda",
-        icon: MousePointer2,
+        title: "Meeting Bar",
+        description: "A persistent countdown in your macOS Menu Bar. The most elegant way to track your session.",
+        category: "Status",
+        icon: Video,
         className: "md:col-span-1 md:row-span-1",
         color: "bg-amber-500/10",
         accent: "text-amber-400"
     },
     {
-        title: "All-Day Summary",
-        description: "Your all-day events, prioritized and neatly organized at the top of your agenda view.",
-        category: "Organization",
-        icon: Layers,
+        title: "Event Details",
+        description: "Rich context at a glance. Meeting links, participants, and locations, all perfectly formatted.",
+        category: "Agenda",
+        icon: List,
         className: "md:col-span-1 md:row-span-1",
         color: "bg-emerald-500/10",
         accent: "text-emerald-400"
     },
     {
-        title: "Global Time Zones",
-        description: "Monitor multiple cities with a horizontal scrollbar. Sunset & sunrise icons adapt in real-time.",
+        title: "Secondary Timezones",
+        description: "Seamlessly track global teams with a horizontal scrollbar and real-time solar indicators.",
         category: "Global",
         icon: Globe,
         className: "md:col-span-2 md:row-span-1",
@@ -68,10 +69,10 @@ const highlightFeatures = [
         accent: "text-cyan-400"
     },
     {
-        title: "Meeting Bar",
-        description: "A persistent, clean countdown in your macOS Menu Bar. The ultimate glanceable reminder.",
-        category: "Pro",
-        icon: Bell,
+        title: "Total Customization",
+        description: "Personalize every detail. From accent themes to icon styles, Dai adapts to your unique aesthetic.",
+        category: "UI",
+        icon: Palette,
         className: "md:col-span-1 md:row-span-1",
         color: "bg-pink-500/10",
         accent: "text-pink-400"
@@ -96,6 +97,12 @@ const allFeatures = [
     { title: "Accent Theming", icon: Palette, category: "UI" },
     { title: "Meeting Snooze", icon: Bell, category: "Utility" },
     { title: "Global Search", icon: Search, category: "Nav" },
+    { title: "Smart Reminders", icon: Bell, category: "Alerts" },
+    { title: "Y/M/T Progress", icon: BarChart3, category: "Insights" },
+    { title: "Meeting Bar", icon: Video, category: "Status" },
+    { title: "Event Details", icon: List, category: "Agenda" },
+    { title: "Secondary Timezones", icon: Globe, category: "Global" },
+    { title: "Total Customization", icon: Palette, category: "UI" },
 ];
 
 export default function Features() {
@@ -117,8 +124,8 @@ export default function Features() {
                     <button
                         onClick={() => setView("highlights")}
                         className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 ${view === "highlights"
-                                ? "bg-foreground text-background shadow-lg"
-                                : "text-foreground/40 hover:text-foreground/60"
+                            ? "bg-foreground text-background shadow-lg"
+                            : "text-foreground/40 hover:text-foreground/60"
                             }`}
                     >
                         Highlights
@@ -126,8 +133,8 @@ export default function Features() {
                     <button
                         onClick={() => setView("all")}
                         className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 ${view === "all"
-                                ? "bg-foreground text-background shadow-lg"
-                                : "text-foreground/40 hover:text-foreground/60"
+                            ? "bg-foreground text-background shadow-lg"
+                            : "text-foreground/40 hover:text-foreground/60"
                             }`}
                     >
                         Show all
