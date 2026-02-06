@@ -1,15 +1,13 @@
 "use client";
 
-import SubpageLayout from "@/components/SubpageLayout";
+import Footer from "@/components/Footer";
 import { ReactNode } from "react";
 
 export default function InfoLayout({ children }: { children: ReactNode }) {
-    // We use SubpageLayout but the children will be the MDX content
-    // We can't easily pass title/subtitle here because MDX might have frontmatter or its own H1
-    // For now, let's just wrap it in a simple container that uses the SubpageLayout style
     return (
-        <SubpageLayout title="Information" subtitle="Legal and policy details.">
+        <main className="min-h-screen bg-background pt-24">
             {children}
-        </SubpageLayout>
+            <Footer />
+        </main>
     );
 }

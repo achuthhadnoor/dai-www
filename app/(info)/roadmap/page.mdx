@@ -1,0 +1,23 @@
+import SubpageLayout from "@/components/SubpageLayout";
+import KanbanBoard from "@/components/KanbanBoard";
+import FeedbackForm from "@/components/FeedbackForm";
+
+export default ({ children }) => (
+    <SubpageLayout 
+        title="Feedback & Roadmap" 
+        subtitle="Help us build the perfect calendar for doers."
+    >
+        <KanbanBoard />
+        
+        {children}
+
+        <FeedbackForm />
+    </SubpageLayout>
+
+);
+
+### Our Philosophy
+
+We build in public and prioritize features based on your feedback. Our goal is to create the most integrated, high-performance calendar experience on macOS.
+
+Whether it's a small UI tweak or a major new integration, we're listening. Join thousands of other doers who are helping shape Dai's future.

@@ -33,8 +33,6 @@ export default function SubpageLayout({ children, title, subtitle }: SubpageLayo
                     </div>
                 </div>
             </section>
-
-            <Footer />
         </main>
     );
 }
